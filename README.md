@@ -6,7 +6,7 @@
 
 <div align="center">
 
-<img src="assets/banners/hero.svg" width="100%" alt="DENISA LUPU — Computer Science × Computer Engineering. Where technology meets creativity.">
+<img src="assets/banners/hero.svg" width="100%" alt="DENISA-ELEONORA — Computer Science × Computer Engineering. Where technology meets creativity.">
 
 <img src="assets/banners/typing.svg" width="100%" alt="Turning curiosity into code. Exploring AI and data analytics. Designing meaningful digital experiences. Creating. Coding. Evolving.">
 
