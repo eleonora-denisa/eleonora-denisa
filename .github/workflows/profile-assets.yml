@@ -1,0 +1,83 @@
+name: Refresh profile assets
+
+# Regenerates the activity visuals from real GitHub data:
+#   assets/generated/stats.svg, languages.svg, activity.svg  (scripts/generate-stats.mjs)
+#   assets/generated/snake.svg                                (Platane/snk)
+#   assets/generated/contrib-3d.svg                           (yoshi389111/github-profile-3d-contrib)
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # once a day, 03:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/config/**"
+      - ".github/workflows/profile-assets.yml"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the regenerated SVGs
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Generate stats, languages and activity cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: node scripts/generate-stats.mjs
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/generated/snake.svg?color_snake=#FF1493&color_dots=#1C1119,#5C0F3A,#A3115F,#FF1493,#FFB3EA
+
+      - name: Generate 3D contribution graph
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/config/contrib-3d.json
+
+      - name: Collect generated files
+        run: |
+          mv profile-3d-contrib/contrib-3d.svg assets/generated/contrib-3d.svg
+          rm -rf profile-3d-contrib
+          node scripts/frame-snake.mjs assets/generated/snake.svg
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/generated
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "chore: refresh generated profile assets"
+          git push

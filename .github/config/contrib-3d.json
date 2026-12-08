@@ -1,0 +1,11 @@
+{
+  "type": "normal",
+  "fileName": "contrib-3d.svg",
+  "backgroundColor": "#09090D",
+  "foregroundColor": "#FFC2EF",
+  "strongColor": "#FF69D4",
+  "weakColor": "#9C7A90",
+  "radarColor": "#FF1493",
+  "growingAnimation": true,
+  "contribColors": ["#1C1119", "#5C0F3A", "#A3115F", "#FF1493", "#FFB3EA"]
+}

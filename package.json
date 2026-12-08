@@ -1,0 +1,20 @@
+{
+  "name": "github-profile",
+  "private": true,
+  "description": "Source for the Cyber Glam GitHub profile README assets.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-assets.mjs",
+    "stats": "node scripts/generate-stats.mjs",
+    "preview": "node scripts/build-preview.mjs",
+    "validate": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
+    "github-markdown-css": "^5.9.0",
+    "opentype.js": "^2.0.0",
+    "simple-icons": "^16.40.0"
+  }
+}
