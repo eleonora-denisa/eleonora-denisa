@@ -18,6 +18,7 @@ const sections = [
   ['education', 'The Learning Journey', 'Two degrees, in parallel'],
   ['stack', 'My Tech Universe', 'Technologies I have studied and used'],
   ['projects', 'Selected Work', 'Featured repositories'],
+  ['elle', 'elle.exe', 'Creative Coding & Digital Experiences'],
   ['experience', 'Experience', 'Teaching, training and teamwork'],
   ['achievements', 'Beyond the Classroom', 'Certifications, hackathons and academic work'],
   ['horizon', 'On the Horizon', 'Current interests and planned work'],
@@ -33,6 +34,7 @@ out('assets/cards/tech-universe.svg', cards.stack());
 out('assets/cards/project-codebot.svg', cards.projectCodebot());
 out('assets/cards/project-eventhub.svg', cards.projectEventhub());
 out('assets/cards/project-vat.svg', cards.projectVat());
+out('assets/cards/elle-meet-pixie.svg', cards.projectMeetPixie());
 out('assets/cards/experience.svg', cards.experience());
 out('assets/cards/beyond-the-classroom.svg', cards.achievements());
 out('assets/cards/horizon.svg', cards.horizon());

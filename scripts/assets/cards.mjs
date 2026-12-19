@@ -2,6 +2,7 @@
 // achievements, horizon and contact buttons.
 import { C, text, measure, para, svgDoc, sparkles, particles, starPath, label, frame, chip, chips, rng } from '../lib/svg.mjs';
 import { icon } from '../lib/icons.mjs';
+import fs from 'node:fs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const fit = (s, font, size, maxW, ls = 0) => { while (size > 10 && measure(s, font, size, ls) > maxW) size -= 0.5; return size; };
@@ -233,6 +234,47 @@ ${chips(['Python', 'CSV', 'Regular expressions', 'Data pipeline'], 40, H - 96, 5
 ${cta(40, H - 34)}
 ${sparkles(5, { x: 430, y: 220, w: 130, h: 40 }, 111, { min: 2, max: 6 })}`;
   return svgDoc({ w: W, h: H, title: 'VAT Identifier Discovery — Python data pipeline', desc: 'VAT Identifier Discovery: a proof-of-concept Python pipeline for finding UK VAT numbers in public sources. It samples Companies House records, filters by industry, generates targeted search queries and records VAT candidates, keeping discovery separate from verification to produce a verified / unverified result set. Stack: Python, CSV, regular expressions.', body: svg, css: nudgeCSS + `.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}` });
+}
+
+// ── elle.exe projects ───────────────────────────────────────────────────────
+// Each card embeds a real screenshot of the live project (JPEG, data URI) — GitHub
+// image SVGs cannot load external files, but inline data is allowed.
+const preview = (file) => `data:image/jpeg;base64,${fs.readFileSync(new URL(`./previews/${file}`, import.meta.url)).toString('base64')}`;
+
+export function projectMeetPixie() {
+  const W = 1200, H = 520;
+  const ix = 650, iy = 40, iw = 510, ih = 425;
+  const shot = `<g>
+  <clipPath id="clipShot"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="20"/></clipPath>
+  <ellipse cx="${ix + iw / 2}" cy="${iy + ih / 2}" rx="${iw * 0.62}" ry="${ih * 0.62}" fill="url(#gGlow)" class="br" opacity=".55"/>
+  <image href="${preview('meet-pixie.jpg')}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipShot)"/>
+  <rect x="${ix + 0.75}" y="${iy + 0.75}" width="${iw - 1.5}" height="${ih - 1.5}" rx="20" stroke="url(#gHolo)" stroke-width="1.6"/>
+  <g transform="translate(${ix + 18} ${iy + 18})">
+    <rect width="104" height="28" rx="14" fill="${C.deep}" fill-opacity=".78" stroke="${C.neon}" stroke-opacity=".7"/>
+    <circle cx="16" cy="14" r="4" fill="${C.neon}" filter="url(#fGlow)"/><circle cx="16" cy="14" r="4" fill="none" stroke="${C.neon}" class="pulse"/>
+    ${text('LIVE DEMO', { x: 28, y: 19, font: 'mono:500', size: 12, ls: 1.4, fill: C.white })}
+  </g>
+  ${text('eleonora-denisa.github.io/elle-meet-pixie', { x: ix + iw / 2, y: iy + ih + 32, font: 'mono:500', size: 13, ls: 0.6, fill: C.crystal, anchor: 'middle', attrs: 'opacity=".75"' })}
+  </g>`;
+  const d = body('A fluffy pink cyber kitten who lives in the browser. Her eyes follow your cursor, she purrs with happy ^^ eyes when you pet her, hunts the pointer with her paws, falls asleep when ignored — and hides a secret DJ mode.', 40, 200, 560, { size: 17, lh: 26 });
+  const d2 = body('The original 2D mascot illustration comes alive through a WebGL2 shader rig: puppet-warp deformation, procedural eyes and fur eyelids, synthesized Web Audio. Tested end-to-end with Playwright.', 40, 200 + d.height + 10, 560, { size: 15.5, lh: 23, fill: C.crystal });
+  const svg = `
+${frame(0, 0, W, H, { gx: 0.75, gy: 0.4, delay: -1 })}
+${label('// ELLE.EXE · NO. 001 · INTERACTIVE CHARACTER', 40, 62, { size: 13.5 })}
+${title('Meet Pixie', 40, 150, 46)}
+${star(352, 108, 9, C.crystal, 'tw', '--d:4s')}
+${d.svg}${d2.svg}
+${chips(['TypeScript', 'WebGL2', 'GLSL', 'Canvas 2D', 'Web Audio', 'Vite', 'Playwright'], 40, H - 138, 570, { size: 13.5, h: 30, gap: 8 }).svg}
+${cta(40, H - 42)}
+${shot}
+${sparkles(5, { x: 420, y: 70, w: 180, h: 70 }, 121, { min: 2, max: 6 })}`;
+  return svgDoc({
+    w: W, h: H,
+    title: 'Meet Pixie — elle.exe no. 001, interactive WebGL2 character',
+    desc: 'Meet Pixie: a fluffy pink cyber kitten who lives in the browser. Her eyes follow the cursor, she purrs when petted, hunts the pointer with her paws, falls asleep when ignored and hides a secret DJ mode. The original 2D mascot illustration is animated by a WebGL2 shader rig with procedural eyes and fur eyelids, plus synthesized Web Audio. Stack: TypeScript, WebGL2, GLSL, Canvas 2D, Web Audio, Vite, Playwright. Includes a real screenshot of the live demo.',
+    body: svg,
+    css: nudgeCSS,
+  });
 }
 
 // ── Experience ──────────────────────────────────────────────────────────────

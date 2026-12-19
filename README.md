@@ -91,7 +91,27 @@ Both degrees are studied in parallel.
 
 <br>
 
-<img src="assets/banners/section-05-experience.svg" width="100%" alt="05 — Experience">
+<img src="assets/banners/section-05-elle.svg" width="100%" alt="05 — elle.exe — Creative Coding & Digital Experiences">
+
+<p align="center">
+<b>elle.exe</b> is my independent creative technology brand and personal project series: interactive, visual web experiences,<br>
+each one designed, coded and tested from scratch, with a public repository and a live demo. <i>Pretty things. Powerful code.</i>
+</p>
+
+<a href="https://github.com/eleonora-denisa/elle-meet-pixie"><img src="assets/cards/elle-meet-pixie.svg" width="100%" alt="Meet Pixie — elle.exe no. 001, an interactive character. A fluffy pink cyber kitten who lives in the browser: her eyes follow the cursor, she purrs when petted, hunts the pointer with her paws, falls asleep when ignored and hides a secret DJ mode. Built with TypeScript, WebGL2, GLSL, Canvas 2D, Web Audio, Vite and Playwright. Shows a real screenshot of the live demo. View repository."></a>
+
+<p align="center"><a href="https://eleonora-denisa.github.io/elle-meet-pixie/"><b>▶ Live demo</b></a> · <a href="https://github.com/eleonora-denisa/elle-meet-pixie">Repository</a></p>
+
+<details>
+<summary><sub>Read as text</sub></summary>
+
+- **[Meet Pixie](https://github.com/eleonora-denisa/elle-meet-pixie)** · *Interactive character · TypeScript, WebGL2, GLSL, Canvas 2D, Web Audio API, Vite, Playwright* — A fluffy pink cyber kitten, the elle.exe mascot, who lives in the browser. Her eyes follow the cursor, she purrs when petted, hunts the pointer with her paws, falls asleep when ignored and hides a secret DJ mode. The original 2D illustration is animated by a WebGL2 shader rig (puppet-warp deformation, procedural eyes and fur eyelids) with synthesized Web Audio, and is covered by Playwright end-to-end tests. **[Live demo](https://eleonora-denisa.github.io/elle-meet-pixie/)**
+
+</details>
+
+<br>
+
+<img src="assets/banners/section-06-experience.svg" width="100%" alt="06 — Experience">
 
 <img src="assets/cards/experience.svg" width="100%" alt="Experience. Junior Programming Trainer at CodeSchool Galați, 2024. Thecon, 2026: collaborative software development practice; contributed to Huba GIS and Mini Huba. NEOHOST, 2026: practical training in IT infrastructure and networking. IVFuture, 2025: practical training in website development. Debbie’s Drive-In, United States, 2025: Front of House, Work and Travel program.">
 
@@ -108,7 +128,7 @@ Both degrees are studied in parallel.
 
 <br>
 
-<img src="assets/banners/section-06-achievements.svg" width="100%" alt="06 — Beyond the Classroom">
+<img src="assets/banners/section-07-achievements.svg" width="100%" alt="07 — Beyond the Classroom">
 
 <img src="assets/cards/beyond-the-classroom.svg" width="100%" alt="ACIEE Hackathon 2023: worked in a team on a driver drowsiness and distraction detection system intended to help prevent road accidents. Certifications: Elements of AI (March 2024), Kaggle Python (March 2024), IC3 Digital Literacy Certification GS5 (June 2022). Academic simulation projects with Monte Carlo methods in Python and R.">
 
@@ -125,7 +145,7 @@ Both degrees are studied in parallel.
 
 <br>
 
-<img src="assets/banners/section-07-horizon.svg" width="100%" alt="07 — On the Horizon">
+<img src="assets/banners/section-08-horizon.svg" width="100%" alt="08 — On the Horizon">
 
 <img src="assets/cards/horizon.svg" width="100%" alt="Current interests and planned work — not finished projects: AI applications for students, business intelligence, multidimensional sales analysis and predictive analytics.">
 
@@ -133,7 +153,7 @@ Both degrees are studied in parallel.
 
 <br>
 
-<img src="assets/banners/section-08-activity.svg" width="100%" alt="08 — The Commit Constellation">
+<img src="assets/banners/section-09-activity.svg" width="100%" alt="09 — The Commit Constellation">
 
 <img src="assets/generated/contrib-3d.svg" width="100%" alt="3D contribution graph generated daily from real GitHub data.">
 
@@ -150,7 +170,7 @@ Both degrees are studied in parallel.
 
 <br>
 
-<img src="assets/banners/section-09-contact.svg" width="100%" alt="09 — Let's Connect">
+<img src="assets/banners/section-10-contact.svg" width="100%" alt="10 — Let's Connect">
 
 <p align="center">Always happy to talk about software, AI, data and design.<br>
 <a href="https://www.linkedin.com/in/denisa-eleonora-lupu-484745309">LinkedIn</a> · <a href="mailto:denisaeleonora2004@gmail.com">denisaeleonora2004@gmail.com</a> · <a href="https://github.com/eleonora-denisa">GitHub</a></p>
