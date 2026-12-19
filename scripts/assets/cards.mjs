@@ -277,6 +277,42 @@ ${sparkles(5, { x: 420, y: 70, w: 180, h: 70 }, 121, { min: 2, max: 6 })}`;
   });
 }
 
+export function projectButterflies() {
+  const W = 1200, H = 520;
+  const ix = 40, iy = 40, iw = 510, ih = 425; // image on the left: mirrors the Meet Pixie card
+  const tx = 600;
+  const shot = `<g>
+  <clipPath id="clipShotB"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="20"/></clipPath>
+  <ellipse cx="${ix + iw / 2}" cy="${iy + ih / 2}" rx="${iw * 0.62}" ry="${ih * 0.62}" fill="url(#gGlow)" class="br" opacity=".55"/>
+  <image href="${preview('you-give-me-butterflies.jpg')}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipShotB)"/>
+  <rect x="${ix + 0.75}" y="${iy + 0.75}" width="${iw - 1.5}" height="${ih - 1.5}" rx="20" stroke="url(#gHolo)" stroke-width="1.6"/>
+  <g transform="translate(${ix + 18} ${iy + 18})">
+    <rect width="104" height="28" rx="14" fill="${C.deep}" fill-opacity=".78" stroke="${C.neon}" stroke-opacity=".7"/>
+    <circle cx="16" cy="14" r="4" fill="${C.neon}" filter="url(#fGlow)"/><circle cx="16" cy="14" r="4" fill="none" stroke="${C.neon}" class="pulse"/>
+    ${text('LIVE DEMO', { x: 28, y: 19, font: 'mono:500', size: 12, ls: 1.4, fill: C.white })}
+  </g>
+  ${text('eleonora-denisa.github.io/elle-butterfly-effect', { x: ix + iw / 2, y: iy + ih + 32, font: 'mono:500', size: 13, ls: 0.6, fill: C.crystal, anchor: 'middle', attrs: 'opacity=".75"' })}
+  </g>`;
+  const d = body('A 3D butterfly made of 12,000 rendered romantic words. Touch it and it dissolves into hundreds of tiny butterflies that gather into a beating heart — and you can send one with someone\u2019s name written in the wings.', tx, 200, 560, { size: 17, lh: 26 });
+  const d2 = body('Procedural wings engraved with text, one instanced draw call, GPU wing articulation in GLSL, a flow-field swarm, shareable links and a frame-by-frame video capture mode. Tested with Playwright.', tx, 200 + d.height + 10, 560, { size: 15.5, lh: 23, fill: C.crystal });
+  const svg = `
+${frame(0, 0, W, H, { gx: 0.25, gy: 0.4, delay: -2 })}
+${label('// ELLE.EXE · NO. 002 · 3D TYPOGRAPHY', tx, 62, { size: 13.5 })}
+${title('You Give Me Butterflies', tx, 146, 33)}
+${d.svg}${d2.svg}
+${chips(['TypeScript', 'Three.js', 'GLSL', 'Instancing', 'Web Audio', 'Vite', 'Playwright'], tx, H - 138, 570, { size: 13.5, h: 30, gap: 8 }).svg}
+${cta(tx, H - 42)}
+${shot}
+${sparkles(5, { x: 980, y: 70, w: 180, h: 70 }, 131, { min: 2, max: 6 })}`;
+  return svgDoc({
+    w: W, h: H,
+    title: 'You Give Me Butterflies — elle.exe no. 002, 3D typographic butterfly',
+    desc: 'You Give Me Butterflies: a 3D butterfly made of 12,000 rendered romantic word instances. Touching it dissolves it into hundreds of tiny animated butterflies that gather into a beating heart, and personalised links write a name into the wings. Procedural wings, one instanced draw call, GLSL wing articulation, a flow-field swarm and a deterministic video capture mode. Stack: TypeScript, Three.js, GLSL, Web Audio, Vite, Playwright. Includes a real render of the live demo.',
+    body: svg,
+    css: nudgeCSS,
+  });
+}
+
 // ── Experience ──────────────────────────────────────────────────────────────
 function xpCard(x, y, w, h, o) {
   const inner = w - 64;

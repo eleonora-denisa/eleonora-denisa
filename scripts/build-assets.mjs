@@ -35,6 +35,7 @@ out('assets/cards/project-codebot.svg', cards.projectCodebot());
 out('assets/cards/project-eventhub.svg', cards.projectEventhub());
 out('assets/cards/project-vat.svg', cards.projectVat());
 out('assets/cards/elle-meet-pixie.svg', cards.projectMeetPixie());
+out('assets/cards/elle-butterfly-effect.svg', cards.projectButterflies());
 out('assets/cards/experience.svg', cards.experience());
 out('assets/cards/beyond-the-classroom.svg', cards.achievements());
 out('assets/cards/horizon.svg', cards.horizon());
