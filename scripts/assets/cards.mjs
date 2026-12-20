@@ -313,6 +313,41 @@ ${sparkles(5, { x: 980, y: 70, w: 180, h: 70 }, 131, { min: 2, max: 6 })}`;
   });
 }
 
+export function projectChristmas() {
+  const W = 1200, H = 520;
+  const ix = 650, iy = 40, iw = 510, ih = 425; // image on the right again: alternates with no. 002
+  const shot = `<g>
+  <clipPath id="clipShotC"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="20"/></clipPath>
+  <ellipse cx="${ix + iw / 2}" cy="${iy + ih / 2}" rx="${iw * 0.62}" ry="${ih * 0.62}" fill="url(#gGlow)" class="br" opacity=".55"/>
+  <image href="${preview('christmas-inside-a-wish.jpg')}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipShotC)"/>
+  <rect x="${ix + 0.75}" y="${iy + 0.75}" width="${iw - 1.5}" height="${ih - 1.5}" rx="20" stroke="url(#gHolo)" stroke-width="1.6"/>
+  <g transform="translate(${ix + 18} ${iy + 18})">
+    <rect width="104" height="28" rx="14" fill="${C.deep}" fill-opacity=".78" stroke="${C.neon}" stroke-opacity=".7"/>
+    <circle cx="16" cy="14" r="4" fill="${C.neon}" filter="url(#fGlow)"/><circle cx="16" cy="14" r="4" fill="none" stroke="${C.neon}" class="pulse"/>
+    ${text('LIVE DEMO', { x: 28, y: 19, font: 'mono:500', size: 12, ls: 1.4, fill: C.white })}
+  </g>
+  ${text('eleonora-denisa.github.io/elle-christmas-wonderland', { x: ix + iw / 2, y: iy + ih + 32, font: 'mono:500', size: 13, ls: 0.6, fill: C.crystal, anchor: 'middle', attrs: 'opacity=".75"' })}
+  </g>`;
+  const d = body('A miniature pink Christmas world inside a crystal ornament. Make a wish and its letters fly into the glass, then dive inside: a village with a moving train, a frozen lake, Pixie\u2019s cottage, and a finale where words build a Christmas tree.', 40, 200, 560, { size: 17, lh: 26 });
+  const d2 = body('A real-time Three.js world rendered through the glass, a seamless camera dive between two scales, snow-globe physics, personal gift links and a frame-by-frame video capture mode. Tested with Playwright.', 40, 200 + d.height + 10, 560, { size: 15.5, lh: 23, fill: C.crystal });
+  const svg = `
+${frame(0, 0, W, H, { gx: 0.75, gy: 0.4, delay: -3 })}
+${label('// ELLE.EXE · NO. 003 · INTERACTIVE 3D WORLD', 40, 62, { size: 13.5 })}
+${title('Christmas Inside a Wish', 40, 146, 33)}
+${d.svg}${d2.svg}
+${chips(['TypeScript', 'Three.js', 'GLSL', 'Instancing', 'Web Audio', 'Vite', 'Playwright'], 40, H - 138, 570, { size: 13.5, h: 30, gap: 8 }).svg}
+${cta(40, H - 42)}
+${shot}
+${sparkles(5, { x: 420, y: 70, w: 180, h: 70 }, 141, { min: 2, max: 6 })}`;
+  return svgDoc({
+    w: W, h: H,
+    title: 'Christmas Inside a Wish — elle.exe no. 003, interactive 3D Christmas world',
+    desc: 'Christmas Inside a Wish: a miniature pink Christmas village inside a crystal ornament. A wish flies into the glass, the camera dives inside to explore the village, its train, frozen lake and Pixie\u2019s cottage, and a finale builds a Christmas tree from words with the wish as the star. Personal gift links, snow-globe physics and a deterministic video capture mode. Stack: TypeScript, Three.js, GLSL, Web Audio, Vite, Playwright. Includes a real render of the live demo.',
+    body: svg,
+    css: nudgeCSS,
+  });
+}
+
 // ── Experience ──────────────────────────────────────────────────────────────
 function xpCard(x, y, w, h, o) {
   const inner = w - 64;

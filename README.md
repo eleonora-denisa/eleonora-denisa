@@ -106,11 +106,16 @@ each one designed, coded and tested from scratch, with a public repository and a
 
 <p align="center"><a href="https://eleonora-denisa.github.io/elle-butterfly-effect/"><b>▶ Live demo</b></a> · <a href="https://github.com/eleonora-denisa/elle-butterfly-effect">Repository</a></p>
 
+<a href="https://github.com/eleonora-denisa/elle-christmas-wonderland"><img src="assets/cards/elle-christmas-wonderland.svg" width="100%" alt="Christmas Inside a Wish — elle.exe no. 003, an interactive 3D Christmas world. A miniature pink Christmas village inside a crystal ornament: a wish flies into the glass, the camera dives inside to explore the village, its train, frozen lake and Pixie's cottage, and a finale builds a Christmas tree from words with the wish as the star. Built with TypeScript, Three.js, GLSL, Web Audio, Vite and Playwright. Shows a real render of the live demo. View repository."></a>
+
+<p align="center"><a href="https://eleonora-denisa.github.io/elle-christmas-wonderland/"><b>▶ Live demo</b></a> · <a href="https://github.com/eleonora-denisa/elle-christmas-wonderland">Repository</a></p>
+
 <details>
 <summary><sub>Read as text</sub></summary>
 
 - **[Meet Pixie](https://github.com/eleonora-denisa/elle-meet-pixie)** · *Interactive character · TypeScript, WebGL2, GLSL, Canvas 2D, Web Audio API, Vite, Playwright* — A fluffy pink cyber kitten, the elle.exe mascot, who lives in the browser. Her eyes follow the cursor, she purrs when petted, hunts the pointer with her paws, falls asleep when ignored and hides a secret DJ mode. The original 2D illustration is animated by a WebGL2 shader rig (puppet-warp deformation, procedural eyes and fur eyelids) with synthesized Web Audio, and is covered by Playwright end-to-end tests. **[Live demo](https://eleonora-denisa.github.io/elle-meet-pixie/)**
 - **[You Give Me Butterflies](https://github.com/eleonora-denisa/elle-butterfly-effect)** · *3D typography · TypeScript, Three.js, GLSL, Web Audio API, Vite, Playwright* — A 3D butterfly made of 12,000 rendered romantic word instances. Touching it dissolves it into hundreds of tiny animated butterflies that gather into a beating heart; personalised links (stored only in the URL fragment) write a name into the wings. Procedural text-engraved wings, one instanced draw call with GPU wing articulation, a flow-field swarm and a deterministic frame-by-frame video capture mode, covered by Playwright end-to-end tests. **[Live demo](https://eleonora-denisa.github.io/elle-butterfly-effect/)**
+- **[Christmas Inside a Wish](https://github.com/eleonora-denisa/elle-christmas-wonderland)** · *Interactive 3D world · TypeScript, Three.js, GLSL, Web Audio API, Vite, Playwright* — A miniature pink Christmas village inside a crystal ornament. A wish turns into light and flies into the glass; the camera dives through it into the village (a moving train, a frozen lake with skaters, a gift workshop, Pixie's cottage), and a finale builds a Christmas tree out of words with the wish as the star. Personal gift links live only in the URL fragment. The village renders into the glass from outside and in full scale inside, joined by one continuous camera dive; covered by Playwright end-to-end tests. **[Live demo](https://eleonora-denisa.github.io/elle-christmas-wonderland/)**
 
 </details>
 
