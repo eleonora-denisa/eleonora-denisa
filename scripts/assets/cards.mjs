@@ -348,6 +348,42 @@ ${sparkles(5, { x: 420, y: 70, w: 180, h: 70 }, 141, { min: 2, max: 6 })}`;
   });
 }
 
+export function projectPerfume() {
+  const W = 1200, H = 520;
+  const ix = 40, iy = 40, iw = 510, ih = 425; // image on the left: alternates with no. 003
+  const tx = 600;
+  const shot = `<g>
+  <clipPath id="clipShotD"><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="20"/></clipPath>
+  <ellipse cx="${ix + iw / 2}" cy="${iy + ih / 2}" rx="${iw * 0.62}" ry="${ih * 0.62}" fill="url(#gGlow)" class="br" opacity=".55"/>
+  <image href="${preview('if-you-were-a-perfume.jpg')}" x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipShotD)"/>
+  <rect x="${ix + 0.75}" y="${iy + 0.75}" width="${iw - 1.5}" height="${ih - 1.5}" rx="20" stroke="url(#gHolo)" stroke-width="1.6"/>
+  <g transform="translate(${ix + 18} ${iy + 18})">
+    <rect width="104" height="28" rx="14" fill="${C.deep}" fill-opacity=".78" stroke="${C.neon}" stroke-opacity=".7"/>
+    <circle cx="16" cy="14" r="4" fill="${C.neon}" filter="url(#fGlow)"/><circle cx="16" cy="14" r="4" fill="none" stroke="${C.neon}" class="pulse"/>
+    ${text('LIVE DEMO', { x: 28, y: 19, font: 'mono:500', size: 12, ls: 1.4, fill: C.white })}
+  </g>
+  ${text('eleonora-denisa.github.io/elle-perfume-atelier', { x: ix + iw / 2, y: iy + ih + 32, font: 'mono:500', size: 13, ls: 0.6, fill: C.crystal, anchor: 'middle', attrs: 'opacity=".75"' })}
+  </g>`;
+  const d = body('An interactive luxury fragrance atelier that transforms personality-inspired choices into personalized 3D perfumes, procedural cinematic environments, and reactive visual experiences.', tx, 200, 560, { size: 17, lh: 26 });
+  const d2 = body('Twelve fragrance families, procedural bottles and packaging, a GPU water simulation and pointer-driven shader worlds. Tested with Playwright.', tx, 200 + d.height + 10, 560, { size: 15.5, lh: 23, fill: C.crystal });
+  const svg = `
+${frame(0, 0, W, H, { gx: 0.25, gy: 0.4, delay: -4 })}
+${label('// ELLE.EXE · NO. 004 · PROCEDURAL 3D ATELIER', tx, 62, { size: 13.5 })}
+${title('If You Were a Perfume', tx, 146, 33)}
+${d.svg}${d2.svg}
+${chips(['Three.js', 'TypeScript', 'GLSL', 'Procedural generation'], tx, H - 138, 570, { size: 13.5, h: 30, gap: 8 }).svg}
+${cta(tx, H - 42)}
+${shot}
+${sparkles(5, { x: 980, y: 70, w: 180, h: 70 }, 151, { min: 2, max: 6 })}`;
+  return svgDoc({
+    w: W, h: H,
+    title: 'If You Were a Perfume — elle.exe no. 004, interactive luxury fragrance atelier',
+    desc: 'If You Were a Perfume: an interactive luxury fragrance atelier that transforms personality-inspired choices into personalized 3D perfumes, procedural cinematic environments and reactive visual experiences. Twelve fragrance families, a deterministic generation engine, procedural bottles and packaging, a GPU water simulation, pointer-driven shader worlds, gift links and image exports. Stack: Three.js, TypeScript, GLSL, Vite, Playwright. Includes a real render of the live demo.',
+    body: svg,
+    css: nudgeCSS,
+  });
+}
+
 // ── Experience ──────────────────────────────────────────────────────────────
 function xpCard(x, y, w, h, o) {
   const inner = w - 64;
